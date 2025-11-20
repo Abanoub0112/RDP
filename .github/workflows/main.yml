@@ -1,3 +1,7 @@
+TAILSCALE_AUTH_KEY
+
+
+
 name: RDP
 
 on:
@@ -6,7 +10,7 @@ on:
 jobs:
   secure-rdp:
     runs-on: windows-latest
-    timeout-minutes: 5000
+    timeout-minutes: 3600
 
     steps:
       - name: Configure Core RDP Settings
@@ -76,7 +80,7 @@ jobs:
           $retries = 0
           while (-not $tsIP -and $retries -lt 10) {
               $tsIP = & "$env:ProgramFiles\Tailscale\tailscale.exe" ip -4
-              Start-Sleep -Seconds 20
+              Start-Sleep -Seconds 5
               $retries++
           }
           
